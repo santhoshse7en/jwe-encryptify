@@ -1,3 +1,13 @@
+import warnings
+
+warnings.warn(
+    "jwe-encryptify is deprecated and no longer maintained; 'kms_crypto' will get no "
+    "security fixes. Migrate to Cryptorix: pip install \"Cryptorix[jwe,aws]\" "
+    "(guide: https://pypi.org/project/jwe-encryptify/).",
+    FutureWarning,
+    stacklevel=2,
+)
+
 import json
 import os
 from base64 import b64decode, b64encode

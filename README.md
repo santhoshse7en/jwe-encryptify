@@ -1,5 +1,45 @@
 # jwe-encryptify
 
+> ⚠️ **This package is deprecated and archived. It will get no more updates or security fixes.**
+> Use [**Cryptorix**](https://pypi.org/project/cryptorix/) instead. It covers JWE, AWS KMS and
+> AWS Secrets Manager, plus AES, Fernet, hybrid RSA+AES and key derivation.
+>
+> Since version 0.0.4, importing `jwe_crypto` or `kms_crypto` shows a deprecation warning (a `FutureWarning`, so Python displays it by default).
+
+## Migrating to Cryptorix
+
+```bash
+pip uninstall jwe-encryptify
+pip install "Cryptorix[jwe,aws]"
+```
+
+Cryptorix keeps each step separate, so you fetch the key, decrypt it with KMS, then use it:
+
+```python
+from Cryptorix.secrets import get_secret_value
+from Cryptorix.kms import decrypt as kms_decrypt
+from Cryptorix.jwe import encrypt, decrypt
+
+# Replaces jwe_crypto.encrypt(kms_id, secret_name, "public-key", data)
+public_pem = kms_decrypt(get_secret_value("your-secret-name", key="public-key"))
+token = encrypt(data={"user": "John Doe"}, public_key_pem=public_pem)
+
+# Replaces jwe_crypto.decrypt(kms_id, secret_name, "private-key", token)
+private_pem = kms_decrypt(get_secret_value("your-secret-name", key="private-key"))
+payload = decrypt(token, private_key_pem=private_pem)
+```
+
+| jwe-encryptify | Cryptorix |
+|---|---|
+| `jwe_crypto.encrypt` / `decrypt` | `Cryptorix.secrets` + `Cryptorix.kms` + `Cryptorix.jwe`, as above |
+| `kms_crypto.encrypt(kms_id, plaintext)` | `Cryptorix.kms.encrypt(plaintext, kms_key_id=...)` |
+| `kms_crypto.decrypt(kms_id, lambda_function_name, value)` | `Cryptorix.kms.decrypt(value)`, but only for values encrypted **without** an encryption context. For values encrypted with the `LambdaFunctionName` context, call `boto3` KMS `decrypt` with `EncryptionContext` directly. |
+| `JWEError`, `KMSError` and subclasses | `Cryptorix.exceptions.CryptorixError` and subclasses |
+
+---
+
+*The original documentation follows, kept for existing users.*
+
 `jwe-encryptify` is a Python package designed for secure encryption and decryption using
 JSON Web Encryption (JWE), enhanced by AWS Key Management Service (KMS) and AWS Secrets Manager
 integration. This package offers a straightforward solution for handling sensitive data, allowing

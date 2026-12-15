@@ -16,14 +16,16 @@ with open("README.md", "r", encoding="utf-8") as f:
 
 setuptools.setup(
     name="jwe-encryptify",
-    version="0.0.3",
+    version="0.0.4",
     author="M Santhosh Kumar",
     author_email="santhoshse7en@gmail.com",
     description=(
+        "DEPRECATED: use Cryptorix instead. "
         "A Python package to facilitate JSON Web Encryption (JWE) with enhanced security, "
         "leveraging AWS Key Management Service (KMS) and Secrets Manager for secure "
         "input and output handling."
     ),
+    license="MIT",
     long_description=long_description,
     long_description_content_type="text/markdown",
     keywords=keywords,
@@ -34,10 +36,9 @@ setuptools.setup(
     ],
     packages=setuptools.find_packages(),
     classifiers=[
-        "Development Status :: 4 - Beta",
+        "Development Status :: 7 - Inactive",
         "Intended Audience :: Developers",
         "Intended Audience :: System Administrators",
-        "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
         "Programming Language :: Python :: 3",
         "Topic :: Security :: Cryptography",
@@ -48,5 +49,6 @@ setuptools.setup(
         "Documentation": "https://github.com/santhoshse7en/jwe-encryptify#readme",
         "Source": "https://github.com/santhoshse7en/jwe-encryptify",
         "Tracker": "https://github.com/santhoshse7en/jwe-encryptify/issues",
+        "Replacement": "https://pypi.org/project/cryptorix/",
     },
 )
